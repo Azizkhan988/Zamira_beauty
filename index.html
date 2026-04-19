@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Zamira Beauty | Nukus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root{
+      --pink:#e91e8c;--gold:#c9a84c;--purple:#8b5cf6;
+      --dark:#2d1b35;--white:#fff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+    body{font-family:'Montserrat',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden}
+    
+    /* ── CLICK RIPPLE ── */
+    .click-ripple{
+      position:fixed;pointer-events:none;z-index:9999;
+      width:0;height:0;border-radius:50%;
+      background:radial-gradient(circle,rgba(233,30,140,.28),rgba(201,168,76,.1));
+      transform:translate(-50%,-50%);
+      animation:cRipple .6s ease-out forwards;
+    }
+    @keyframes cRipple{0%{width:0;height:0;opacity:1}100%{width:100px;height:100px;opacity:0}}
+    
+    /* ════════════ LANG BAR ════════════ */
+    .lang-bar{
+      background:linear-gradient(90deg,#ffe8f4,#f3eaff,#fff4e8);
+      text-align:right;padding:7px 16px;
+      border-bottom:1px solid rgba(233,30,140,.12);
+    }
+    .lang-btn{
+      background:none;border:1.5px solid var(--pink);color:var(--pink);
+      padding:4px 13px;border-radius:20px;cursor:pointer;
+      font-size:12px;margin-left:6px;transition:.3s;font-weight:600;
+      font-family:'Montserrat',sans-serif;
+    }
+    .lang-btn.active,.lang-btn:hover{
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#fff;border-color:transparent;
+    }
+    
+    /* ════════════ NAVBAR ════════════ */
+    nav{
+      background:linear-gradient(135deg,#fff5fb,#f8f0ff);
+      display:flex;justify-content:space-between;align-items:center;
+      padding:13px 16px;position:sticky;top:0;z-index:1000;
+      border-bottom:2px solid rgba(233,30,140,.15);
+      box-shadow:0 4px 20px rgba(233,30,140,.12);
+      transition:all .3s;
+    }
+    nav.scrolled{
+      background:linear-gradient(135deg,#ffe8f4,#f0e8ff);
+      box-shadow:0 6px 30px rgba(233,30,140,.18);
+    }
+    .logo{
+      text-decoration:none;display:flex;align-items:center;gap:9px;
+      background:linear-gradient(135deg,#fff0f8,#f5ecff);
+      padding:6px 12px;border-radius:14px;
+      border:1px solid rgba(233,30,140,.2);
+      box-shadow:0 2px 12px rgba(233,30,140,.1);
+    }
+    .logo-icon{
+      width:34px;height:34px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      border-radius:10px;display:flex;align-items:center;justify-content:center;
+      font-size:16px;color:#fff;
+      animation:iconRock 4s ease-in-out infinite;
+      box-shadow:0 3px 12px rgba(233,30,140,.35);
+    }
+    @keyframes iconRock{
+      0%,100%{transform:rotate(0) scale(1)}
+      20%{transform:rotate(-8deg) scale(1.08)}
+      40%{transform:rotate(8deg) scale(1.08)}
+      60%{transform:rotate(-4deg) scale(1.04)}
+      80%{transform:rotate(4deg) scale(1.04)}
+    }
+    .logo-text{display:flex;flex-direction:column;line-height:1.15}
+    .logo-main{
+      font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+      background:linear-gradient(90deg,var(--pink),var(--gold),var(--purple),var(--pink));
+      background-size:300% auto;
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      animation:logoGrad 4s linear infinite;
+    }
+    @keyframes logoGrad{0%{background-position:0%}100%{background-position:300%}}
+    .logo-sub{font-size:9px;letter-spacing:2.5px;color:#c090b0;text-transform:uppercase;font-weight:500}
+    
+    .nav-links{
+      display:none;flex-direction:column;
+      position:absolute;top:100%;left:0;right:0;
+      background:linear-gradient(160deg,#fff5fb,#f5f0ff,#fff8f0);
+      padding:20px 16px;gap:4px;
+      border-bottom:2px solid rgba(233,30,140,.15);
+      box-shadow:0 12px 35px rgba(233,30,140,.12);
+    }
+    .nav-links.open{display:flex}
+    .nav-links li{list-style:none}
+    .nav-links a{
+      display:block;color:#555;text-decoration:none;font-size:15px;font-weight:500;
+      padding:12px 16px;border-radius:12px;transition:all .3s;
+    }
+    .nav-links a:hover{background:rgba(233,30,140,.08);color:var(--pink);padding-left:22px}
+    .nav-cta{
+      background:linear-gradient(135deg,var(--pink),var(--gold)) !important;
+      color:#fff !important;border-radius:25px !important;
+      text-align:center;font-weight:600 !important;
+      box-shadow:0 4px 16px rgba(233,30,140,.3) !important;
+      margin-top:6px;
+    }
+    .nav-cta:hover{transform:none !important;padding-left:16px !important}
+    .burger{
+      background:linear-gradient(135deg,rgba(233,30,140,.1),rgba(201,168,76,.1));
+      border:1.5px solid rgba(233,30,140,.25);
+      border-radius:10px;cursor:pointer;
+      font-size:18px;color:var(--pink);
+      width:40px;height:40px;
+      display:flex;align-items:center;justify-content:center;
+      transition:all .3s;
+    }
+    .burger:hover{background:linear-gradient(135deg,var(--pink),var(--gold));color:#fff;border-color:transparent}
+    
+    /* ════════════ HERO ════════════ */
+    .hero{
+      min-height:100vh;
+      background:linear-gradient(160deg,#fff5fb 0%,#fff0f8 30%,#f8f0ff 60%,#fff8f0 100%);
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:70px 16px 80px;
+      position:relative;overflow:hidden;
+    }
+    .blob{position:absolute;border-radius:50%;filter:blur(55px);animation:blobDrift ease-in-out infinite}
+    .b1{width:320px;height:320px;background:radial-gradient(circle,rgba(255,179,217,.7),rgba(233,30,140,.4));top:-120px;left:-100px;animation-duration:10s;opacity:.35}
+    .b2{width:270px;height:270px;background:radial-gradient(circle,rgba(240,208,128,.7),rgba(201,168,76,.4));bottom:-70px;right:-70px;animation-duration:13s;animation-delay:-4s;opacity:.3}
+    .b3{width:200px;height:200px;background:radial-gradient(circle,rgba(196,181,253,.7),rgba(139,92,246,.4));top:40%;left:40%;animation-duration:9s;animation-delay:-6s;opacity:.25}
+    @keyframes blobDrift{
+      0%,100%{transform:translate(0,0) scale(1)}
+      33%{transform:translate(18px,-18px) scale(1.04)}
+      66%{transform:translate(-14px,14px) scale(.96)}
+    }
+    .particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .particle{
+      position:absolute;border-radius:50%;opacity:0;
+      background:linear-gradient(135deg,rgba(233,30,140,.5),rgba(201,168,76,.5));
+      animation:pRise linear infinite;
+    }
+    @keyframes pRise{
+      0%{transform:translateY(100vh) scale(0);opacity:0}
+      10%{opacity:.45}90%{opacity:.15}
+      100%{transform:translateY(-60px) scale(1.1);opacity:0}
+    }
+    .sp{
+      position:absolute;pointer-events:none;font-size:16px;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      animation:spPulse ease-in-out infinite;
+    }
+    @keyframes spPulse{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(180deg)}}
+    
+    .hero-content{position:relative;z-index:2;max-width:460px;width:100%}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(233,30,140,.22);
+      color:var(--pink);padding:8px 18px;border-radius:25px;
+      font-size:12px;font-weight:600;margin-bottom:22px;
+      box-shadow:0 4px 18px rgba(233,30,140,.12);
+      opacity:0;animation:fadeUp .8s ease .3s forwards;
+    }
+    .live-dot{
+      width:7px;height:7px;background:var(--pink);border-radius:50%;
+      animation:livePulse 1.8s infinite;flex-shrink:0;
+    }
+    @keyframes livePulse{
+      0%{box-shadow:0 0 0 0 rgba(233,30,140,.5)}
+      70%{box-shadow:0 0 0 7px rgba(233,30,140,0)}
+      100%{box-shadow:0 0 0 0 rgba(233,30,140,0)}
+    }
+    .hero-title{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(44px,13vw,72px);
+      line-height:1.05;margin-bottom:14px;
+      opacity:0;animation:fadeUp .9s ease .5s forwards;
+    }
+    .hero-title .name{
+      display:block;
+      background:linear-gradient(90deg,#e91e8c,#c9a84c,#8b5cf6,#e91e8c);
+      background-size:300% auto;
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      animation:smoothGrad 5s linear infinite;
+    }
+    @keyframes smoothGrad{0%{background-position:0%}100%{background-position:300%}}
+    .hero-title .sub{
+      display:block;color:#aaa;
+      font-family:'Montserrat',sans-serif;
+      font-size:.25em;font-weight:400;letter-spacing:5px;text-transform:uppercase;margin-top:4px;
+    }
+    .hero-desc{
+      font-size:14px;color:#888;margin-bottom:18px;
+      font-weight:300;line-height:1.7;
+      opacity:0;animation:fadeUp .8s ease .7s forwards;padding:0 4px;
+    }
+    .hero-tags{
+      display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+      margin-bottom:20px;opacity:0;animation:fadeUp .8s ease .85s forwards;
+    }
+    .hero-tag{
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(233,30,140,.2);
+      padding:7px 14px;border-radius:22px;font-size:12px;font-weight:500;
+      color:var(--dark);box-shadow:0 2px 10px rgba(0,0,0,.05);transition:all .3s;
+    }
+    .hero-tag:active{background:linear-gradient(135deg,var(--pink),var(--gold));color:#fff}
+    .hero-tag i{margin-right:4px;color:var(--pink);font-size:11px}
+    .hero-info{
+      display:flex;flex-direction:column;align-items:center;gap:10px;
+      margin-bottom:28px;opacity:0;animation:fadeUp .8s ease 1s forwards;
+    }
+    .info-chip{
+      display:flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(201,168,76,.28);
+      padding:9px 16px;border-radius:25px;font-size:13px;
+      box-shadow:0 3px 12px rgba(0,0,0,.05);
+      width:100%;justify-content:center;max-width:280px;
+    }
+    .info-chip i{color:var(--pink)}
+    .info-chip strong{color:var(--dark)}
+    .hero-btns{
+      display:flex;flex-direction:column;align-items:center;gap:12px;
+      opacity:0;animation:fadeUp .8s ease 1.1s forwards;width:100%;
+    }
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(28px)}100%{opacity:1;transform:translateY(0)}}
+    .btn-primary{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#fff;padding:16px;border-radius:50px;
+      text-decoration:none;font-size:15px;font-weight:700;
+      box-shadow:0 10px 30px rgba(233,30,140,.35);
+      transition:all .3s;width:100%;max-width:300px;
+      position:relative;overflow:hidden;
+    }
+    .btn-primary::before{
+      content:'';position:absolute;top:-50%;left:-60%;
+      width:50%;height:200%;background:rgba(255,255,255,.22);
+      transform:skewX(-20deg);transition:left .6s;
+    }
+    .btn-primary:active::before{left:120%}
+    .btn-primary:active{transform:scale(.97)}
+    .btn-secondary{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      background:rgba(255,255,255,.9);
+      border:2px solid var(--pink);color:var(--pink);
+      padding:14px;border-radius:50px;text-decoration:none;
+      font-size:14px;font-weight:600;transition:all .3s;
+      width:100%;max-width:300px;
+    }
+    .btn-secondary:active{background:var(--pink);color:#fff}
+    .scroll-hint{
+      position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:6px;
+      opacity:0;animation:fadeUp .8s ease 1.4s forwards;
+    }
+    .scroll-mouse{width:22px;height:34px;border:2px solid rgba(233,30,140,.35);border-radius:11px;display:flex;justify-content:center;padding-top:5px}
+    .scroll-wheel{width:3px;height:6px;background:var(--pink);border-radius:2px;animation:wMove 1.6s ease infinite}
+    @keyframes wMove{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+    .scroll-txt{font-size:9px;letter-spacing:2px;color:#ccc;text-transform:uppercase}
+    
+    /* ════════════ STATS ════════════ */
+    .stats-strip{
+      background:linear-gradient(135deg,var(--pink) 0%,#d44baa 45%,var(--gold) 100%);
+      padding:32px 16px;
+    }
+    .stats-grid{
+      display:grid;grid-template-columns:repeat(2,1fr);
+      gap:20px;max-width:360px;margin:0 auto;
+    }
+    .stat-item{text-align:center;color:#fff}
+    .stat-number{
+      font-family:'Playfair Display',serif;font-size:38px;font-weight:900;
+      line-height:1;margin-bottom:5px;text-shadow:0 2px 12px rgba(0,0,0,.15);
+    }
+    .stat-label{font-size:11px;opacity:.9;letter-spacing:1px;text-transform:uppercase;font-weight:500;line-height:1.4}
+    
+    /* ════════════ SECTIONS ════════════ */
+    section{padding:60px 16px}
+    .section-title{text-align:center;margin-bottom:40px}
+    .section-title .label{
+      display:inline-block;font-size:10px;letter-spacing:3px;
+      text-transform:uppercase;margin-bottom:10px;
+      background:rgba(233,30,140,.09);color:var(--pink);
+      padding:5px 16px;border-radius:18px;font-weight:600;
+    }
+    .section-title h2{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(26px,7vw,40px);color:var(--dark);line-height:1.2;
+    }
+    .section-title h2 em{
+      font-style:normal;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .divider{
+      width:60px;height:3px;margin:12px auto 0;border-radius:3px;
+      background:linear-gradient(90deg,var(--pink),var(--gold),var(--purple));
+    }
+    
+    /* ════════════ SERVICES ════════════ */
+    #xizmatlar{
+      background:linear-gradient(160deg,#ffe8f4 0%,#f5ebff 50%,#fff4e8 100%);
+      position:relative;overflow:hidden;
+    }
+    #xizmatlar::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--pink),var(--gold),var(--purple),var(--pink));
+      background-size:200% auto;animation:gShift 3s linear infinite;
+    }
+    @keyframes gShift{0%{background-position:0%}100%{background-position:200%}}
+    .svc-orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:orbFloat ease-in-out infinite}
+    .svc-orb1{width:280px;height:280px;background:rgba(233,30,140,.1);top:-60px;right:-60px;animation-duration:10s}
+    .svc-orb2{width:240px;height:240px;background:rgba(201,168,76,.1);bottom:-50px;left:-50px;animation-duration:13s;animation-delay:-4s}
+    @keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-15px)}}
+    .services-grid{
+      display:grid;grid-template-columns:1fr;
+      gap:20px;max-width:480px;margin:0 auto;
+    }
+    .service-card{
+      background:linear-gradient(145deg,#fff0f8,#f8eeff);
+      border-radius:22px;padding:0;
+      border:1.5px solid rgba(233,30,140,.18);
+      box-shadow:0 6px 24px rgba(233,30,140,.1);
+      transition:all .4s cubic-bezier(.23,1,.32,1);
+      overflow:hidden;position:relative;
+    }
+    .service-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--pink),var(--gold),var(--purple));
+      background-size:200% auto;animation:gShift 3s linear infinite;
+    }
+    .service-card:active{transform:scale(.98);box-shadow:0 10px 40px rgba(233,30,140,.2)}
+    .card-glow{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse at 50% 0%,rgba(233,30,140,.07),transparent 60%);
+      pointer-events:none;
+    }
+    .card-number{
+      position:absolute;top:12px;right:16px;
+      font-family:'Playfair Display',serif;font-size:48px;font-weight:900;
+      color:rgba(233,30,140,.07);line-height:1;pointer-events:none;
+      -webkit-text-stroke:1px rgba(233,30,140,.08);
+    }
+    .card-header{padding:22px 20px 0;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .card-icon-wrap{
+      width:58px;height:58px;flex-shrink:0;
+      background:linear-gradient(135deg,rgba(233,30,140,.15),rgba(201,168,76,.15));
+      border-radius:16px;display:flex;align-items:center;justify-content:center;
+      font-size:28px;border:1.5px solid rgba(233,30,140,.2);
+      transition:all .4s;position:relative;overflow:hidden;
+    }
+    .card-icon-wrap::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      opacity:0;transition:opacity .4s;border-radius:16px;
+    }
+    .service-card:hover .card-icon-wrap,.service-card:active .card-icon-wrap{
+      transform:scale(1.1) rotate(8deg);
+      box-shadow:0 6px 20px rgba(233,30,140,.3);
+    }
+    .service-card:hover .card-icon-wrap::after,.service-card:active .card-icon-wrap::after{opacity:.22}
+    .card-emoji{position:relative;z-index:1}
+    .card-meta h3{font-family:'Playfair Display',serif;font-size:19px;color:var(--dark);margin-bottom:5px}
+    .card-badge{
+      font-size:11px;color:var(--pink);font-weight:600;
+      background:rgba(233,30,140,.1);padding:3px 10px;border-radius:10px;
+      display:inline-block;border:1px solid rgba(233,30,140,.15);
+    }
+    .price-list{padding:0 20px 22px}
+    .price-item{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:10px 0;border-bottom:1px dashed rgba(233,30,140,.14);
+      font-size:13px;transition:all .25s;position:relative;overflow:hidden;
+    }
+    .price-item:last-child{border:none;padding-bottom:0}
+    .price-item::before{
+      content:'';position:absolute;left:-20px;top:0;bottom:0;width:0;
+      background:linear-gradient(90deg,rgba(233,30,140,.07),rgba(201,168,76,.05));
+      transition:width .3s;
+    }
+    .price-item:hover::before{width:calc(100% + 40px)}
+    .pname{color:#666;position:relative;z-index:1;font-size:13px}
+    .price-tag{
+      font-weight:700;color:var(--pink);
+      background:rgba(233,30,140,.1);
+      padding:4px 11px;border-radius:11px;font-size:12px;
+      white-space:nowrap;position:relative;z-index:1;
+      border:1px solid rgba(233,30,140,.14);transition:all .3s;
+    }
+    .price-item:hover .price-tag{
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#fff;border-color:transparent;
+      box-shadow:0 3px 12px rgba(233,30,140,.28);
+    }
+    
+    /* ════════════ WHY US ════════════ */
+    #why{
+      background:linear-gradient(160deg,#fce8f5 0%,#ede8ff 50%,#e8f4ff 100%);
+      position:relative;overflow:hidden;
+    }
+    #why::before{
+      content:'';position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse at 10% 50%,rgba(233,30,140,.09),transparent 50%),
+        radial-gradient(ellipse at 90% 50%,rgba(139,92,246,.09),transparent 50%);
+      pointer-events:none;
+    }
+    .why-grid{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:14px;max-width:480px;margin:0 auto;position:relative;z-index:1;
+    }
+    .why-card{
+      padding:24px 18px 20px;border-radius:22px;text-align:center;
+      background:linear-gradient(145deg,rgba(255,245,252,.95),rgba(248,240,255,.95));
+      border:1.5px solid rgba(233,30,140,.15);
+      box-shadow:0 5px 22px rgba(233,30,140,.1);
+      transition:all .4s cubic-bezier(.23,1,.32,1);
+      position:relative;overflow:hidden;
+    }
+    .why-card::before{
+      content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:0;height:3px;
+      background:linear-gradient(90deg,var(--pink),var(--gold));
+      border-radius:0 0 3px 3px;transition:width .5s;
+    }
+    .why-card:hover::before,.why-card:active::before{width:75%}
+    .why-card::after{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 50% 0%,rgba(233,30,140,.08),transparent 55%);
+      opacity:0;transition:opacity .4s;border-radius:22px;
+    }
+    .why-card:hover,.why-card:active{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 20px 50px rgba(233,30,140,.18);
+      background:linear-gradient(145deg,#fff,#fdf5ff);
+    }
+    .why-card:hover::after,.why-card:active::after{opacity:1}
+    .why-icon-circle{
+      width:62px;height:62px;margin:0 auto 14px;
+      background:linear-gradient(135deg,rgba(233,30,140,.14),rgba(201,168,76,.14));
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:28px;border:2px solid rgba(233,30,140,.16);
+      transition:all .45s;position:relative;z-index:1;
+    }
+    .why-card:hover .why-icon-circle,.why-card:active .why-icon-circle{
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      border-color:transparent;
+      box-shadow:0 8px 26px rgba(233,30,140,.38);
+      transform:scale(1.1) rotate(8deg);
+    }
+    .why-card h4{
+      font-family:'Playfair Display',serif;font-size:15px;
+      color:var(--dark);margin-bottom:8px;
+      position:relative;z-index:1;transition:color .3s;line-height:1.3;
+    }
+    .why-card:hover h4,.why-card:active h4{color:var(--pink)}
+    .why-card p{font-size:12px;color:#888;line-height:1.65;position:relative;z-index:1}
+    .why-num{
+      position:absolute;bottom:-4px;right:12px;
+      font-family:'Playfair Display',serif;font-size:60px;font-weight:900;
+      color:rgba(233,30,140,.05);line-height:1;pointer-events:none;
+    }
+    
+    /* ════════════ BOOKING ════════════ */
+    #navbat{
+      background:linear-gradient(160deg,#ede8ff 0%,#ffe8f4 55%,#fff4e8 100%);
+      position:relative;overflow:hidden;
+    }
+    .booking-wrapper{
+      max-width:480px;margin:0 auto;
+      background:linear-gradient(145deg,#fff5fb,#f8f0ff);
+      border-radius:24px;padding:30px 20px;
+      box-shadow:0 16px 55px rgba(233,30,140,.14);
+      border:1.5px solid rgba(233,30,140,.15);
+      position:relative;overflow:hidden;
+    }
+    .booking-wrapper::before{
+      content:'✨';font-size:120px;position:absolute;
+      top:-25px;right:-18px;opacity:.05;pointer-events:none;line-height:1;
+    }
+    .form-group{margin-bottom:16px}
+    .form-group label{
+      display:block;font-size:12px;font-weight:600;
+      color:var(--dark);margin-bottom:6px;
+    }
+    .form-group label i{color:var(--pink);margin-right:5px}
+    .form-group input,.form-group select,.form-group textarea{
+      width:100%;padding:13px 15px;
+      border:2px solid rgba(233,30,140,.14);border-radius:14px;
+      font-family:'Montserrat',sans-serif;font-size:14px;outline:none;
+      transition:all .3s;
+      background:rgba(255,245,251,.8);
+      color:var(--dark);-webkit-appearance:none;appearance:none;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+      border-color:var(--pink);
+      box-shadow:0 0 0 3px rgba(233,30,140,.1);
+      background:#fff;
+    }
+    .form-group textarea{resize:none;height:80px}
+    
+    /* ── DATE TIME ANIMATED ── */
+    .date-time-row{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;
+    }
+    .date-time-row .form-group{margin-bottom:0;position:relative}
+    .dt-card{
+      background:linear-gradient(145deg,rgba(255,240,250,.9),rgba(245,235,255,.9));
+      border:2px solid rgba(233,30,140,.14);
+      border-radius:16px;padding:14px 15px;
+      transition:all .35s;position:relative;overflow:hidden;cursor:pointer;
+    }
+    .dt-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--pink),var(--gold));
+      transform:scaleX(0);transform-origin:left;
+      transition:transform .4s;
+      border-radius:3px 3px 0 0;
+    }
+    .dt-card:focus-within::before{transform:scaleX(1)}
+    .dt-card:focus-within{
+      border-color:var(--pink);
+      box-shadow:0 0 0 3px rgba(233,30,140,.1),0 8px 24px rgba(233,30,140,.12);
+      background:linear-gradient(145deg,#fff5fb,#f5f0ff);
+    }
+    .dt-label{
+      display:flex;align-items:center;gap:6px;
+      font-size:10px;font-weight:700;color:var(--pink);
+      text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;
+    }
+    .dt-label i{font-size:11px}
+    .dt-input{
+      width:100%;border:none;background:transparent;
+      font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;
+      color:var(--dark);outline:none;cursor:pointer;
+      -webkit-appearance:none;
+    }
+    .dt-input::-webkit-calendar-picker-indicator{
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      border-radius:5px;padding:3px;cursor:pointer;
+      filter:invert(1);opacity:.85;
+    }
+    .dt-value{
+      font-size:10px;color:#ccc;margin-top:5px;
+      min-height:14px;transition:color .3s;font-weight:500;
+      line-height:1.3;
+    }
+    .dt-card:focus-within .dt-value{color:var(--pink)}
+    .dt-ping{
+      position:absolute;top:10px;right:10px;
+      width:7px;height:7px;border-radius:50%;
+      background:rgba(233,30,140,.3);
+      animation:dtPing 2s ease-in-out infinite;
+    }
+    .dt-card:focus-within .dt-ping{
+      background:var(--pink);
+      animation:dtPingActive 1s ease-in-out infinite;
+    }
+    @keyframes dtPing{
+      0%,100%{transform:scale(1);opacity:.3}
+      50%{transform:scale(1.5);opacity:.7}
+    }
+    @keyframes dtPingActive{
+      0%,100%{transform:scale(1);opacity:1}
+      50%{transform:scale(1.6);opacity:.6}
+    }
+    @keyframes dtBounce{
+      0%{transform:scale(.8) translateY(4px);opacity:0}
+      100%{transform:scale(1) translateY(0);opacity:1}
+    }
+    
+    .btn-submit{
+      width:100%;background:linear-gradient(135deg,var(--pink),var(--gold));
+      color:#fff;border:none;padding:16px;border-radius:50px;
+      font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;
+      letter-spacing:.5px;font-family:'Montserrat',sans-serif;
+      box-shadow:0 8px 28px rgba(233,30,140,.32);
+      position:relative;overflow:hidden;margin-top:4px;
+    }
+    .btn-submit::before{
+      content:'';position:absolute;top:-50%;left:-60%;
+      width:50%;height:200%;background:rgba(255,255,255,.22);
+      transform:skewX(-20deg);transition:left .6s;
+    }
+    .btn-submit:active::before{left:120%}
+    .btn-submit:active{transform:scale(.97)}
+    .or-line{
+      display:flex;align-items:center;gap:10px;
+      color:#ccc;font-size:11px;margin:18px 0;
+    }
+    .or-line::before,.or-line::after{content:'';flex:1;height:1px;background:rgba(233,30,140,.15)}
+    .quick-call{
+      display:flex;align-items:center;justify-content:center;gap:9px;
+      background:linear-gradient(135deg,rgba(233,30,140,.08),rgba(201,168,76,.08));
+      border:1.5px solid rgba(233,30,140,.2);
+      color:var(--pink);padding:13px;border-radius:14px;
+      text-decoration:none;font-size:14px;font-weight:600;transition:all .3s;
+    }
+    .quick-call:active{background:linear-gradient(135deg,var(--pink),var(--gold));color:#fff;border-color:transparent}
+    
+    /* ════════════ CONTACT ════════════ */
+    #aloqa{
+      background:linear-gradient(160deg,#ffe8f4 0%,#f0e8ff 40%,#e4f4ff 100%);
+      position:relative;overflow:hidden;
+    }
+    #aloqa::before{
+      content:'';position:absolute;inset:0;
+      background:
+        radial-gradient(ellipse at 20% 50%,rgba(233,30,140,.1),transparent 50%),
+        radial-gradient(ellipse at 80% 50%,rgba(139,92,246,.08),transparent 50%);
+      pointer-events:none;
+    }
+    #aloqa .section-title h2{color:var(--dark)}
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:12px;max-width:480px;margin:0 auto;position:relative;z-index:1;
+    }
+    .contact-card{
+      background:linear-gradient(145deg,rgba(255,245,252,.95),rgba(248,240,255,.95));
+      border:1.5px solid rgba(233,30,140,.15);border-radius:18px;
+      padding:22px 14px;text-align:center;transition:all .35s;
+      box-shadow:0 5px 20px rgba(233,30,140,.09);
+    }
+    .contact-card:hover,.contact-card:active{
+      background:linear-gradient(145deg,#fff5fb,#f5f0ff);
+      border-color:rgba(233,30,140,.32);
+      transform:translateY(-5px);
+      box-shadow:0 16px 42px rgba(233,30,140,.16);
+    }
+    .c-icon{
+      width:50px;height:50px;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      border-radius:14px;display:flex;align-items:center;justify-content:center;
+      margin:0 auto 11px;font-size:20px;color:#fff;
+      box-shadow:0 5px 18px rgba(233,30,140,.28);transition:transform .3s;
+    }
+    .contact-card:hover .c-icon,.contact-card:active .c-icon{transform:scale(1.1) rotate(6deg)}
+    .contact-card h4{
+      color:rgba(150,80,120,.6);font-size:10px;
+      letter-spacing:2px;margin-bottom:7px;text-transform:uppercase;
+    }
+    .contact-card p,.contact-card a{
+      color:var(--dark);font-size:13px;font-weight:600;
+      text-decoration:none;line-height:1.5;
+    }
+    .contact-card a:hover{color:var(--pink)}
+    
+    /* ════════════ SOCIAL ════════════ */
+    .social-strip{
+      padding:50px 16px;position:relative;overflow:hidden;
+      background:linear-gradient(160deg,#fff5fb 0%,#f5f0ff 50%,#fff8f0 100%);
+      border-top:1px solid rgba(233,30,140,.12);
+    }
+    .social-strip::before{
+      content:'';position:absolute;top:50%;left:50%;
+      width:500px;height:500px;
+      transform:translate(-50%,-50%);
+      background:conic-gradient(from 0deg,rgba(233,30,140,.07),rgba(201,168,76,.07),rgba(139,92,246,.07),rgba(233,30,140,.07));
+      border-radius:50%;
+      animation:socialSpin 12s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes socialSpin{
+      0%{transform:translate(-50%,-50%) rotate(0deg)}
+      100%{transform:translate(-50%,-50%) rotate(360deg)}
+    }
+    .social-strip::after{
+      content:'✦  ✦  ✦';position:absolute;
+      bottom:14px;left:50%;transform:translateX(-50%);
+      font-size:11px;letter-spacing:14px;
+      color:rgba(233,30,140,.22);
+      animation:sparkleF 3s ease-in-out infinite;
+      pointer-events:none;white-space:nowrap;
+    }
+    @keyframes sparkleF{
+      0%,100%{opacity:.4;transform:translateX(-50%) translateY(0)}
+      50%{opacity:1;transform:translateX(-50%) translateY(-5px)}
+    }
+    .social-inner{position:relative;z-index:1;text-align:center}
+    .social-strip h3{
+      font-family:'Playfair Display',serif;font-size:26px;color:var(--dark);margin-bottom:6px;
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .social-strip p{color:#bbb;font-size:13px;margin-bottom:24px}
+    .social-links{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .social-link{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 28px;border-radius:50px;
+      text-decoration:none;font-weight:600;font-size:14px;
+      transition:all .3s;border:2px solid;
+      width:100%;max-width:300px;
+      position:relative;overflow:hidden;
+    }
+    .social-link::before{
+      content:'';position:absolute;top:-50%;left:-60%;
+      width:50%;height:200%;background:rgba(255,255,255,.25);
+      transform:skewX(-20deg);transition:left .5s;
+    }
+    .social-link:active::before{left:120%}
+    .s-ig{color:#e1306c;border-color:rgba(225,48,108,.3);background:rgba(225,48,108,.07)}
+    .s-ig:active{background:#e1306c;color:#fff;border-color:#e1306c}
+    .s-tg{color:#0088cc;border-color:rgba(0,136,204,.3);background:rgba(0,136,204,.07)}
+    .s-tg:active{background:#0088cc;color:#fff;border-color:#0088cc}
+    .s-ph{color:var(--pink);border-color:rgba(233,30,140,.3);background:rgba(233,30,140,.07)}
+    .s-ph:active{background:var(--pink);color:#fff;border-color:var(--pink)}
+    
+    /* ════════════ FOOTER ════════════ */
+    footer{
+      background:linear-gradient(135deg,#fce4ec 0%,#f3e5f5 50%,#e8eaf6 100%);
+      text-align:center;padding:28px 16px;font-size:13px;
+      border-top:1px solid rgba(233,30,140,.14);
+      position:relative;overflow:hidden;
+    }
+    footer::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--pink),var(--gold),var(--purple));
+      background-size:200% auto;animation:gShift 3s linear infinite;
+    }
+    footer p{color:rgba(100,40,80,.55);position:relative;z-index:1}
+    footer span{
+      background:linear-gradient(135deg,var(--pink),var(--gold));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;
+    }
+    
+    /* ════════════ FIXED BTNS ════════════ */
+    .fixed-btns{
+      position:fixed;bottom:24px;right:16px;
+      display:flex;flex-direction:column;align-items:center;gap:10px;z-index:9990;
+    }
+    .fab-btn{
+      border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      text-decoration:none;transition:all .35s;border:none;cursor:pointer;
+      font-family:'Montserrat',sans-serif;
+    }
+    .fab-phone{
+      width:56px;height:56px;font-size:21px;
+      background:linear-gradient(135deg,var(--pink),var(--gold));color:#fff;
+      box-shadow:0 6px 22px rgba(233,30,140,.45);
+      animation:phoneRing 2.8s infinite;
+    }
+    @keyframes phoneRing{
+      0%,100%{transform:scale(1)}
+      8%{transform:scale(1.14) rotate(-9deg)}
+      16%{transform:scale(1.14) rotate(9deg)}
+      24%{transform:scale(1)}
+    }
+    .fab-top{
+      width:44px;height:44px;font-size:17px;
+      background:linear-gradient(135deg,#fff5fb,#f0e8ff);
+      border:2px solid rgba(233,30,140,.25) !important;
+      color:var(--pink);
+      box-shadow:0 4px 16px rgba(233,30,140,.2);
+      opacity:0;transform:translateY(16px);pointer-events:none;
+      transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .fab-top.show{opacity:1;transform:translateY(0);pointer-events:all}
+    .fab-top:active{background:linear-gradient(135deg,var(--pink),var(--gold));color:#fff}
+    
+    /* ════════════ SCROLL REVEAL ════════════ */
+    .reveal{opacity:0;transform:translateY(36px);transition:all .7s cubic-bezier(.5,0,0,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    
+    /* ════════════ LANG ════════════ */
+    .uz{display:block}.ru{display:none}
+    body.lang-ru .uz{display:none}body.lang-ru .ru{display:block}
+    .uzi{display:inline}.rui{display:none}
+    body.lang-ru .uzi{display:none}body.lang-ru .rui{display:inline}
+    
+    /* ════════════ DESKTOP ════════════ */
+    @media(min-width:600px){
+      nav{padding:14px 28px}
+      .nav-links{
+        display:flex;flex-direction:row;position:static;
+        background:none;padding:0;gap:20px;
+        border:none;box-shadow:none;
+      }
+      .nav-links a{padding:0;border-radius:0}
+      .nav-links a:hover{background:none;padding-left:0}
+      .nav-cta{padding:9px 20px !important;margin-top:0}
+      .burger{display:none}
+      .hero-info{flex-direction:row;justify-content:center}
+      .info-chip{width:auto;max-width:none}
+      .hero-btns{flex-direction:row}
+      .btn-primary,.btn-secondary{width:auto}
+      .stats-grid{grid-template-columns:repeat(4,1fr);max-width:700px}
+      .services-grid{grid-template-columns:repeat(2,1fr);max-width:900px}
+      .why-grid{grid-template-columns:repeat(4,1fr);max-width:1000px}
+      .contact-grid{grid-template-columns:repeat(4,1fr);max-width:900px}
+      .social-links{flex-direction:row;justify-content:center}
+      .social-link{width:auto}
+      section{padding:80px 28px}
+      .booking-wrapper{padding:44px 40px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LANG BAR -->
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('uz',this)">🇺🇿 UZ</button>
+    <button class="lang-btn" onclick="setLang('ru',this)">🇷🇺 RU</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#bosh" class="logo">
+      <div class="logo-icon">✨</div>
+      <div class="logo-text">
+        <span class="logo-main">Zamira Beauty</span>
+        <span class="logo-sub">Premium stilist · Nukus</span>
+      </div>
+    </a>
+    <button class="burger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="#xizmatlar" onclick="closeMenu()"><span class="uzi">Xizmatlar</span><span class="rui">Услуги</span></a></li>
+      <li><a href="#why" onclick="closeMenu()"><span class="uzi">Biz haqimizda</span><span class="rui">О нас</span></a></li>
+      <li><a href="#navbat" onclick="closeMenu()"><span class="uzi">Navbat</span><span class="rui">Запись</span></a></li>
+      <li><a href="#aloqa" onclick="closeMenu()"><span class="uzi">Aloqa</span><span class="rui">Контакты</span></a></li>
+      <li><a href="tel:+998913009820" class="nav-cta" onclick="closeMenu()"><i class="fas fa-phone"></i> 91 300 98 20</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="bosh">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="particles" id="particles"></div>
+    <span class="sp" style="top:10%;left:6%;animation-duration:3s;animation-delay:0s">✦</span>
+    <span class="sp" style="top:20%;right:8%;animation-duration:4s;animation-delay:1s">✦</span>
+    <span class="sp" style="top:65%;left:4%;animation-duration:3.5s;animation-delay:2s">✦</span>
+    <span class="sp" style="top:50%;right:5%;animation-duration:5s;animation-delay:.5s">✦</span>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="live-dot"></div>
+        <span class="uz">✨ Premium stilist • Nukus </span>
+        <span class="ru">✨ Премиум стилист • Нукус </span>
+      </div>
+      <h1 class="hero-title">
+        <span class="name">Zamira</span>
+        <span class="sub">Beauty</span>
+      </h1>
+      <p class="hero-desc">
+        <span class="uz">Go'zallik san'at ekan — men aytaman 🌸</span>
+        <span class="ru">Красота — это искусство — говорю я 🌸</span>
+      </p>
+      <div class="hero-tags">
+        <div class="hero-tag"><i class="fas fa-cut"></i><span class="uzi">Soch</span><span class="rui">Волосы</span></div>
+        <div class="hero-tag"><i class="fas fa-magic"></i>Make-up</div>
+        <div class="hero-tag"><i class="fas fa-leaf"></i><span class="uzi">Depilatsiya</span><span class="rui">Депиляция</span></div>
+        <div class="hero-tag"><i class="fas fa-eye"></i><span class="uzi">Kipriklar</span><span class="rui">Ресницы</span></div>
+      </div>
+      <div class="hero-info">
+        <div class="info-chip"><i class="fas fa-clock"></i><strong>09:00 – 19:00</strong></div>
+        <div class="info-chip"><i class="fas fa-calendar-check"></i><strong><span class="uzi">Dam olishsiz</span><span class="rui">Без выходных</span></strong></div>
+        <div class="info-chip"><i class="fas fa-map-marker-alt"></i><strong>Pandora, Nukus</strong></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#navbat" class="btn-primary">
+          <i class="fas fa-calendar-plus"></i>
+          <span class="uzi">Navbat olish</span><span class="rui">Записаться</span>
+        </a>
+        <a href="tel:+998913009820" class="btn-secondary">
+          <i class="fas fa-phone"></i> 91 300 98 20
+        </a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span class="scroll-txt"><span class="uzi">pastga</span><span class="rui">вниз</span></span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number"><span data-count="500">0</span>+</div>
+        <div class="stat-label"><span class="uzi">Mamnun mijoz</span><span class="rui">Клиентов</span></div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.1s">
+        <div class="stat-number"><span data-count="8">0</span>+</div>
+        <div class="stat-label"><span class="uzi">Yillik tajriba</span><span class="rui">Лет опыта</span></div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.2s">
+        <div class="stat-number"><span data-count="7">0</span></div>
+        <div class="stat-label"><span class="uzi">Kun ishlaydi</span><span class="rui">Дней работаем</span></div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.3s">
+        <div class="stat-number"><span data-count="4">0</span></div>
+        <div class="stat-label"><span class="uzi">Xizmat turi</span><span class="rui">Вида услуг</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="xizmatlar">
+    <div class="svc-orb svc-orb1"></div>
+    <div class="svc-orb svc-orb2"></div>
+    <div class="section-title reveal">
+      <span class="label uz">Bizning xizmatlar</span>
+      <span class="label ru">Наши услуги</span>
+      <h2><span class="uz">Xizmatlar va <em>Narxlar</em></span><span class="ru">Услуги и <em>Цены</em></span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="services-grid">
+
+      <!-- SOCH -->
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <div class="card-glow"></div>
+        <div class="card-number">01</div>
+        <div class="card-header">
+          <div class="card-icon-wrap"><span class="card-emoji">💇‍♀️</span></div>
+          <div class="card-meta">
+            <h3><span class="uz">Soch xizmatlari</span><span class="ru">Услуги волос</span></h3>
+            <span class="card-badge">4 <span class="uzi">xizmat</span><span class="rui">услуги</span></span>
+          </div>
+        </div>
+        <div class="price-list">
+          <div class="price-item"><span class="pname"><span class="uzi">Turmaklash</span><span class="rui">Укладка</span></span><span class="price-tag">50 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Bo'yash</span><span class="rui">Окрашивание</span></span><span class="price-tag">80 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Kesish</span><span class="rui">Стрижка</span></span><span class="price-tag">80 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Kelin sochi</span><span class="rui">Свадебная</span></span><span class="price-tag">200 000</span></div>
+        </div>
+      </div>
+
+      <!-- MAKEUP -->
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <div class="card-glow"></div>
+        <div class="card-number">02</div>
+        <div class="card-header">
+          <div class="card-icon-wrap"><span class="card-emoji">💄</span></div>
+          <div class="card-meta">
+            <h3>Make-up</h3>
+            <span class="card-badge">2 <span class="uzi">xizmat</span><span class="rui">услуги</span></span>
+          </div>
+        </div>
+        <div class="price-list">
+          <div class="price-item"><span class="pname"><span class="uzi">Kunlik</span><span class="rui">Дневной</span></span><span class="price-tag">50 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Kelin</span><span class="rui">Свадебный</span></span><span class="price-tag">200 000</span></div>
+        </div>
+      </div>
+
+      <!-- DEPILATSIYA -->
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <div class="card-glow"></div>
+        <div class="card-number">03</div>
+        <div class="card-header">
+          <div class="card-icon-wrap"><span class="card-emoji">🌿</span></div>
+          <div class="card-meta">
+            <h3><span class="uz">Depilatsiya</span><span class="ru">Депиляция</span></h3>
+            <span class="card-badge">6 <span class="uzi">xizmat</span><span class="rui">услуг</span></span>
+          </div>
+        </div>
+        <div class="price-list">
+          <div class="price-item"><span class="pname"><span class="uzi">To'liq tana</span><span class="rui">Полное тело</span></span><span class="price-tag">160 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Oyoqlar</span><span class="rui">Ноги</span></span><span class="price-tag">40 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Qo'llar</span><span class="rui">Руки</span></span><span class="price-tag">40 000</span></div>
+          <div class="price-item"><span class="pname">Bikini</span><span class="price-tag">70 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Yuz/Mo'ylov</span><span class="rui">Лицо/Усики</span></span><span class="price-tag">40 000</span></div>
+          <div class="price-item"><span class="pname"><span class="uzi">Qo'ltiq</span><span class="rui">Подмышки</span></span><span class="price-tag">30 000</span></div>
+        </div>
+      </div>
+
+      <!-- KIPRIKLAR -->
+      <div class="service-card reveal" style="transition-delay:.4s">
+        <div class="card-glow"></div>
+        <div class="card-number">04</div>
+        <div class="card-header">
+          <div class="card-icon-wrap"><span class="card-emoji">👁</span></div>
+          <div class="card-meta">
+            <h3><span class="uz">Kipriklar</span><span class="ru">Ресницы</span></h3>
+            <span class="card-badge">3 <span class="uzi">xizmat</span><span class="rui">услуги</span></span>
+          </div>
+        </div>
+        <div class="price-list">
+          <div class="price-item"><span class="pname"><span class="uzi">Klassik</span><span class="rui">Классика</span></span><span class="price-tag">99 000</span></div>
+          <div class="price-item"><span class="pname">2D</span><span class="price-tag">99 000</span></div>
+          <div class="price-item"><span class="pname">3D</span><span class="price-tag">99 000</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="section-title reveal">
+      <span class="label uz">Nima uchun biz?</span>
+      <span class="label ru">Почему мы?</span>
+      <h2><span class="uz">Bizni <em>Tanlang</em></span><span class="ru">Выберите <em>Нас</em></span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal" style="transition-delay:.1s">
+        <div class="why-num">01</div>
+        <div class="why-icon-circle">👩‍🎨</div>
+        <h4><span class="uz">Tajribali mutaxassis</span><span class="ru">Опытный мастер</span></h4>
+        <p><span class="uz">8+ yillik professional tajriba</span><span class="ru">8+ лет профессионального опыта</span></p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.2s">
+        <div class="why-num">02</div>
+        <div class="why-icon-circle">✨</div>
+        <h4><span class="uz">Premium materiallar</span><span class="ru">Премиум материалы</span></h4>
+        <p><span class="uz">Sertifikatlangan kosmetika</span><span class="ru">Сертифицированная косметика</span></p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.3s">
+        <div class="why-num">03</div>
+        <div class="why-icon-circle">💝</div>
+        <h4><span class="uz">Qulay narxlar</span><span class="ru">Доступные цены</span></h4>
+        <p><span class="uz">Yuqori sifat, qulay narx</span><span class="ru">Высокое качество, низкие цены</span></p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.4s">
+        <div class="why-num">04</div>
+        <div class="why-icon-circle">🕐</div>
+        <h4><span class="uz">7 kun, dam olishsiz</span><span class="ru">7 дней, без выходных</span></h4>
+        <p><span class="uz">09:00 – 19:00 har kuni</span><span class="ru">09:00 – 19:00 каждый день</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="navbat">
+    <div class="section-title reveal">
+      <span class="label uz">Online xizmat</span>
+      <span class="label ru">Онлайн запись</span>
+      <h2><span class="uz">Navbat <em>Olish</em></span><span class="ru">Записаться на <em>Приём</em></span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="booking-wrapper reveal">
+      <form id="bookingForm" onsubmit="sendBooking(event)">
+
+        <div class="form-group">
+          <label><i class="fas fa-user"></i><span class="uzi">Ismingiz</span><span class="rui">Ваше имя</span></label>
+          <input type="text" id="clientName" placeholder="Masalan: Malika..." required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i><span class="uzi">Telefon raqam</span><span class="rui">Номер телефона</span></label>
+          <input type="tel" id="clientPhone" placeholder="+998 __ ___ __ __" required />
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-spa"></i><span class="uzi">Xizmat turi</span><span class="rui">Вид услуги</span></label>
+          <select id="clientService" required>
+            <option value="" disabled selected>-- Tanlang / Выберите --</option>
+            <optgroup label="💇‍♀️ Soch / Волосы">
+              <option>Soch turmaklash — 50 000</option>
+              <option>Soch bo'yash — 80 000</option>
+              <option>Soch kesish — 80 000</option>
+              <option>Kelin sochi — 200 000</option>
+            </optgroup>
+            <optgroup label="💄 Make-up / Макияж">
+              <option>Kunlik make-up — 50 000</option>
+              <option>Kelin make-up — 200 000</option>
+            </optgroup>
+            <optgroup label="🌿 Depilatsiya / Депиляция">
+              <option>To'liq tana — 160 000</option>
+              <option>Oyoqlar — 40 000</option>
+              <option>Qo'llar — 40 000</option>
+              <option>Bikini — 70 000</option>
+              <option>Yuz / Mo'ylov — 40 000</option>
+              <option>Qo'ltiq — 30 000</option>
+            </optgroup>
+            <optgroup label="👁 Kipriklar / Ресницы">
+              <option>Klassik — 99 000</option>
+              <option>2D — 99 000</option>
+              <option>3D — 99 000</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- SANA VA VAQT — ALOHIDA ANIMATSIYALI -->
+        <div class="date-time-row">
+          <div class="form-group">
+            <div class="dt-card" id="dtCardDate">
+              <div class="dt-ping"></div>
+              <div class="dt-label">
+                <i class="fas fa-calendar-alt"></i>
+                <span class="uzi">Sana</span><span class="rui">Дата</span>
+              </div>
+              <input class="dt-input" type="date" id="clientDate" required onchange="updateDT('clientDate','dateDisplay',formatDate)" />
+              <div class="dt-value" id="dateDisplay">
+                <span class="uzi">Kun tanlang</span><span class="rui">Выберите день</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="dt-card" id="dtCardTime">
+              <div class="dt-ping"></div>
+              <div class="dt-label">
+                <i class="fas fa-clock"></i>
+                <span class="uzi">Vaqt</span><span class="rui">Время</span>
+              </div>
+              <input class="dt-input" type="time" id="clientTime" required min="09:00" max="19:00" onchange="updateDT('clientTime','timeDisplay',formatTime)" />
+              <div class="dt-value" id="timeDisplay">
+                <span class="uzi">09:00 – 19:00</span><span class="rui">09:00 – 19:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-comment"></i><span class="uzi">Izoh (ixtiyoriy)</span><span class="rui">Комментарий</span></label>
+          <textarea id="clientNote" placeholder="..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <i class="fab fa-telegram"></i>
+          <span class="uzi"> Telegram orqali yuborish</span>
+          <span class="rui"> Отправить через Telegram</span>
+        </button>
+      </form>
+      <div class="or-line">
+        <span class="uzi">yoki qo'ng'iroq qiling</span>
+        <span class="rui">или позвоните</span>
+      </div>
+      <a href="tel:+998913009820" class="quick-call">
+        <i class="fas fa-phone"></i> +998 91 300 98 20
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="aloqa">
+    <div class="section-title reveal">
+      <span class="label uz">Biz bilan bog'laning</span>
+      <span class="label ru">Свяжитесь с нами</span>
+      <h2><span class="uz">Manzil va <em>Aloqa</em></span><span class="ru">Адрес и <em>Контакты</em></span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal" style="transition-delay:.1s">
+        <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h4><span class="uzi">MANZIL</span><span class="rui">АДРЕС</span></h4>
+        <p><span class="uz">Nukus, Bozor tunnel, Pushkin ko'chasi, Pandora Salon</span><span class="ru">Нукус, туннель Базара, ул. Пушкина, Pandora Salon</span></p>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.2s">
+        <div class="c-icon"><i class="fas fa-phone"></i></div>
+        <h4><span class="uzi">TELEFON</span><span class="rui">ТЕЛЕФОН</span></h4>
+        <a href="tel:+998913009820">+998 91 300 98 20</a>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.3s">
+        <div class="c-icon"><i class="fas fa-clock"></i></div>
+        <h4><span class="uzi">ISH VAQTI</span><span class="rui">РЕЖИМ</span></h4>
+        <p><span class="uz">09:00–19:00<br>7 kun</span><span class="ru">09:00–19:00<br>7 дней</span></p>
+      </div>
+      <div class="contact-card reveal" style="transition-delay:.4s">
+        <div class="c-icon"><i class="fab fa-telegram"></i></div>
+        <h4>TELEGRAM</h4>
+        <a href="https://t.me/zamira_beauty" target="_blank">@zamira_beauty</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <div class="social-strip">
+    <div class="social-inner">
+      <h3><span class="uz">Bizni kuzating 📱</span><span class="ru">Следите за нами 📱</span></h3>
+      <p><span class="uz">Yangi ishlar va aksiyalar uchun</span><span class="ru">Для новых работ и акций</span></p>
+      <div class="social-links">
+        <a href="https://instagram.com/zamira0402" target="_blank" class="social-link s-ig">
+          <i class="fab fa-instagram"></i> @zamira0402
+        </a>
+        <a href="https://t.me/zamira_beauty" target="_blank" class="social-link s-tg">
+          <i class="fab fa-telegram"></i> Telegram
+        </a>
+        <a href="tel:+998913009820" class="social-link s-ph">
+          <i class="fas fa-phone"></i> 91 300 98 20
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Zamira Beauty</span> · Nukus, Karakalpakstan</p>
+    <p style="margin-top:7px;font-size:11px;opacity:.7">
+      <span class="uz">7 kun · 09:00–19:00 · Pandora Salon ❤️</span>
+      <span class="ru">7 дней · 09:00–19:00 · Pandora Salon ❤️</span>
+    </p>
+  </footer>
+
+  <!-- FIXED BTNS -->
+  <div class="fixed-btns">
+    <button class="fab-btn fab-top" id="fabTop" title="Tepaga">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+    <a href="tel:+998913009820" class="fab-btn fab-phone" title="Qo'ng'iroq">
+      <i class="fas fa-phone"></i>
+    </a>
+  </div>
+
+  <script>
+    /* ── PARTICLES ── */
+    (function(){
+      const c=document.getElementById('particles');
+      for(let i=0;i<16;i++){
+        const p=document.createElement('div');
+        p.className='particle';
+        const s=Math.random()*6+3;
+        p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;`+
+          `animation-duration:${Math.random()*10+9}s;animation-delay:${Math.random()*12}s`;
+        c.appendChild(p);
+      }
+    })();
+    
+    /* ── CLICK RIPPLE ── */
+    document.addEventListener('click',function(e){
+      const r=document.createElement('div');
+      r.className='click-ripple';
+      r.style.left=e.clientX+'px';
+      r.style.top=e.clientY+'px';
+      document.body.appendChild(r);
+      setTimeout(()=>r.remove(),650);
+    });
+    
+    /* ── NAVBAR SCROLL ── */
+    window.addEventListener('scroll',()=>{
+      const s=window.scrollY;
+      document.getElementById('navbar').classList.toggle('scrolled',s>50);
+      document.getElementById('fabTop').classList.toggle('show',s>350);
+    });
+    
+    /* ── SCROLL REVEAL ── */
+    const ro=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+    },{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+    
+    /* ── COUNT UP ── */
+    let counted=false;
+    function runCount(){
+      if(counted)return;counted=true;
+      document.querySelectorAll('[data-count]').forEach(el=>{
+        const t=+el.dataset.count;let c=0;
+        const step=t/55;
+        const iv=setInterval(()=>{
+          c+=step;if(c>=t){c=t;clearInterval(iv)}
+          el.textContent=Math.floor(c);
+        },20);
+      });
+    }
+    new IntersectionObserver(e=>{if(e[0].isIntersecting)runCount()},{threshold:.3})
+      .observe(document.querySelector('.stats-strip'));
+    
+    /* ── MENU ── */
+    function toggleMenu(){
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+    function closeMenu(){
+      document.getElementById('navMenu').classList.remove('open');
+    }
+    
+    /* ── LANGUAGE ── */
+    function setLang(lang,btn){
+      document.body.className=lang==='ru'?'lang-ru':'';
+      document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    
+    /* ── DATE TIME DISPLAY ── */
+    function formatDate(val){
+      if(!val)return'';
+      const d=new Date(val+'T00:00:00');
+      const days=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+      const months=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+      return days[d.getDay()]+', '+d.getDate()+' '+months[d.getMonth()];
+    }
+    function formatTime(val){
+      if(!val)return'';
+      const[h,m]=val.split(':');
+      return h+':'+m+' — sizni kutamiz!';
+    }
+    function updateDT(inputId,displayId,formatter){
+      const val=document.getElementById(inputId).value;
+      const el=document.getElementById(displayId);
+      if(val){
+        el.innerHTML='<span style="color:var(--pink);font-weight:700">'+formatter(val)+'</span>';
+        el.style.animation='none';
+        void el.offsetHeight;
+        el.style.animation='dtBounce .4s cubic-bezier(.175,.885,.32,1.275)';
+      }
+    }
+    
+    /* ── BOOKING → TELEGRAM ── */
+    function sendBooking(e){
+      e.preventDefault();
+      const name    = document.getElementById('clientName').value.trim();
+      const phone   = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('clientService').value;
+      const date    = document.getElementById('clientDate').value;
+      const time    = document.getElementById('clientTime').value;
+      const note    = document.getElementById('clientNote').value.trim();
+    
+      const dateStr = date
+        ? formatDate(date)
+        : '—';
+    
+      const msg =
+        `🌸 YANGI NAVBAT — Zamira Beauty\n`+
+        `━━━━━━━━━━━━━━━━━\n`+
+        `👤 Ism: ${name}\n`+
+        `📞 Tel: ${phone}\n`+
+        `💆 Xizmat: ${service}\n`+
+        `📅 Sana: ${dateStr}\n`+
+        `🕐 Vaqt: ${time||'—'}\n`+
+        `💬 Izoh: ${note||'—'}\n`+
+        `━━━━━━━━━━━━━━━━━\n`+
+        `📍 Pandora Salon, Nukus`;
+    
+      window.open('https://t.me/zamira_beauty?text='+encodeURIComponent(msg),'_blank');
+    
+      const btn=document.getElementById('submitBtn');
+      const orig=btn.innerHTML;
+      btn.innerHTML='<i class="fas fa-check"></i> Yuborildi! ✅';
+      btn.style.background='linear-gradient(135deg,#4caf50,#2e7d32)';
+      btn.disabled=true;
+      setTimeout(()=>{
+        btn.innerHTML=orig;
+        btn.style.background='';
+        btn.disabled=false;
+        document.getElementById('bookingForm').reset();
+        document.getElementById('dateDisplay').innerHTML=
+          '<span class="uzi">Kun tanlang</span><span class="rui">Выберите день</span>';
+        document.getElementById('timeDisplay').innerHTML=
+          '<span class="uzi">09:00 – 19:00</span><span class="rui">09:00 – 19:00</span>';
+      },4000);
+    }
+    
+    /* ── SCROLL TOP ── */
+    document.getElementById('fabTop').addEventListener('click',()=>{
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  </script>
+</body>
+
+</html>
